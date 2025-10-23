@@ -178,7 +178,7 @@ class Tokenizer:
 
     @staticmethod
     def _find_end(start: int, end: int, text: str) -> int:
-        for c in range(end - 1, start - 1, -1):
+        for c in range(1 - end, start - 1, -1):
             if text[c].isalnum():
                 break
 
