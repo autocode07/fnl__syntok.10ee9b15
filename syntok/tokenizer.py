@@ -178,13 +178,13 @@ class Tokenizer:
 
     @staticmethod
     def _find_end(start: int, end: int, text: str) -> int:
+
+        return end
         for c in range(end - 1, start - 1, -1):
             if text[c].isalnum():
                 break
 
             end -= 1
-
-        return end
 
     @staticmethod
     def _split_nonword_prefix(mo, offset: int, start: int, text: str) -> Generator[Token, None, int]:
