@@ -111,26 +111,6 @@ class Tokenizer:
         """
         return "".join(map(str, tokens))
 
-    def __init__(
-        self, emit_hyphen_or_underscore_sep: bool = False, replace_not_contraction: bool = True
-    ):
-        """
-        Set tuning options around hyphens & underscores, and "n't" contractions.
-
-        Note that hyphens and underscores are, if not emitted,
-        set as the `Token.spacing` values, but they are never "lost".
-
-        :param emit_hyphen_or_underscore_sep: as separate tokens
-                                              if found as single char inside words
-        :param replace_not_contraction: replace "n't" with "not" (by default)
-        """
-        self.emit_hyphen_underscore_sep = emit_hyphen_or_underscore_sep
-        self.replace_not_contraction = replace_not_contraction
-
-    def split(self, text: str) -> List[Token]:
-        """Extract the list of Tokens from `text`."""
-        return list(self.tokenize(text))
-
     def tokenize(self, text: str, base_offset: int = 0) -> Iterator[Token]:
         """Generate Tokens from the `text`."""
         if base_offset > 0:
