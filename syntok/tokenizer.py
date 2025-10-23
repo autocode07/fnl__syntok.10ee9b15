@@ -230,10 +230,10 @@ class Tokenizer:
         separator = mo.group(0)
 
         if separator and self._can_emit(separator):
+            return prefix + separator
+        else:
             yield Token(prefix, separator, offset + mo.start())
             return ""
-        else:
-            return prefix + separator
 
     def _can_emit(self, separator: str):
         """Verify if the alnum word `separator` can be emitted with this Tokenizer."""
